@@ -487,14 +487,16 @@ h3,h4,.card h3,.deg h3,.gp header b,.rhead h3{letter-spacing:-.005em;text-wrap:b
 .row.dl .cvbtn{margin-top:4px;white-space:nowrap;font-size:12px!important;padding:1px 7px!important;border-radius:4px;line-height:1.6}
 .contact .mail{color:var(--ink);text-decoration:none}.contact .mail:hover{color:var(--accent);text-decoration:underline}
 .cvbtn.alt{border-color:var(--rule);color:var(--ink);font-weight:500}
-@media (max-width:960px){
+@media (pointer:coarse){
  .cvbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px}
  .contact .row a:not(.cvbtn){display:inline-block;padding:11px 0}
-}.fieldhero{margin:18px 0 24px}
+}.fieldhero{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:16px 0 18px}
+.fieldhero figure{margin:0}
 .fieldhero button{all:unset;cursor:zoom-in;display:block;width:100%}
 .fieldhero button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
-.fieldhero img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)}
-.fieldhero figcaption{margin-top:9px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.fieldhero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--rule)}
+.fieldhero figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted)}
+@media (max-width:640px){.fieldhero{grid-template-columns:1fr}}
 .cvbtn.alt:hover{border-color:var(--accent);color:var(--accent)}
 .ponly,.pheadx{display:none}
 @page{size:A4;margin:16mm 15mm 18mm}
@@ -1035,12 +1037,26 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
       <h2>Field missions</h2>
       <div class="fieldbox">
         <p class="muted">2016 · Took part in sustainability assessments of off-grid solar home system (SHS) programs with DOE, the National Electrification Administration (NEA), and the World Bank, ahead of the scaled-up Access to Sustainable Energy Programme (ASEP).</p>
-        <figure class="fieldhero">
-          <button type="button" data-lb="img20" aria-label="Enlarge: solar home system in Sibucao, Mambucsay, Cauayan, Negros Occidental">
-            <img src="assets/img/img20.jpg" alt="A solar home system panel mounted on a bamboo pole above a house with a corrugated roof in Sibucao, Mambucsay, Cauayan, Negros Occidental" loading="lazy" width="761" height="571">
-          </button>
-          <figcaption>Sibucao, Mambucsay, Cauayan, Negros Occidental · July 2016 — a solar home system (SHS) photographed during the Photovoltaic Mainstreaming sustainability assessment.</figcaption>
-        </figure>
+        <div class="fieldhero">
+          <figure>
+            <button type="button" data-lb="img17" aria-label="Enlarge: trail to Sitio Nailab, Ara-al, La Carlota City">
+              <img src="assets/img/img17.jpg" alt="Assessors walking a rocky trail through dense vegetation toward Sitio Nailab, Ara-al, La Carlota City" loading="lazy" width="786" height="590">
+            </button>
+            <figcaption>The 42-minute trail to Sitio Nailab</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-lb="img20" aria-label="Enlarge: solar home system in Sibucao, Mambucsay, Cauayan, Negros Occidental">
+              <img src="assets/img/img20.jpg" alt="A solar home system panel mounted on a bamboo pole above a house with a corrugated roof in Sibucao, Mambucsay, Cauayan, Negros Occidental" loading="lazy" width="761" height="571">
+            </button>
+            <figcaption>A solar home system, Sibucao, Cauayan</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-lb="img13" aria-label="Enlarge: solar home system battery and charge controller inspection in Aluyan, Caduhaan, Cadiz City">
+              <img src="assets/img/img13.jpg" alt="A solar home system battery, charge controller, and connected equipment inspected inside a household in Aluyan, Caduhaan, Cadiz City" loading="lazy" width="814" height="610">
+            </button>
+            <figcaption>Battery inspection — Aluyan, Cadiz City</figcaption>
+          </figure>
+        </div>
         <div class="missions"><div class="mission" id="negros"></div><div class="mission" id="infanta"></div></div>
       </div>
     </section>
