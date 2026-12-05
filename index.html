@@ -39,8 +39,10 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151311;--surface:#1d1a17;--ink:#ece6df;--muted:#a69d93;--rule:#332e29;--accent:#e2868c;--accent-soft:#2e1c1c;--bar2:#cfa968;--bar3:#9b9187;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#151311;--surface:#1d1a17;--ink:#ece6df;--muted:#a69d93;--rule:#332e29;--accent:#e2868c;--accent-soft:#2e1c1c;--bar2:#cfa968;--bar3:#9b9187;color-scheme:dark}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vplay,:root:not([data-theme="light"]) .vl1{color:#151311}}
-:root[data-theme="dark"] .vplay,:root[data-theme="dark"] .vl1{color:#151311}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vplay{color:#151311}}
+:root[data-theme="dark"] .vplay{color:#151311}
+input::placeholder{color:var(--muted);opacity:1}
+.biot p,.fieldbox>.muted{max-width:74ch}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -124,7 +126,8 @@ tfoot td{font-weight:700;border-bottom:2px solid var(--ink)}
 .sumline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
 
 .split{display:flex;height:10px;border-radius:2px;overflow:hidden;margin:18px 0 8px}
-.split i{display:block}
+.split i{display:block;border-right:2px solid var(--bg)}
+.split i:last-child{border-right:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin-bottom:6px}
 .legend>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 
@@ -154,7 +157,7 @@ details.plain .in ul,details.plain .in ol{margin:0 0 8px;padding-left:20px}
 .stack:hover img{transform:translate(-2px,-2px)}
 .stack .count{position:absolute;z-index:2;right:8px;bottom:8px;background:rgba(22,18,15,.75);color:#fff;font-size:13px;padding:2px 8px;border-radius:999px}
 .stack b{display:block;font-size:15px}
-.stack span.loc{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.stack span.loc{display:block;font-size:13px;color:var(--muted);line-height:1.35;text-wrap:balance}
 .lists{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:8px 0 16px}
 .lists ul,.lists ol{margin:0;padding-left:20px;font-size:15px;color:var(--muted)}
 .lists li{margin-bottom:3px}
@@ -203,7 +206,7 @@ details.plain .in ul,details.plain .in ol{margin:0 0 8px;padding-left:20px}
 @media (max-height:740px){.biow{grid-template-columns:minmax(0,1fr) 280px}}
 .biot{min-width:0}
 .vinl{margin:0;display:flex;flex-direction:column;min-height:0}
-.vthumb{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;flex:1;min-height:180px;border:1px solid #cfc7bc;border-radius:10px;overflow:hidden;cursor:pointer;background:#fff;box-shadow:0 1px 2px rgba(29,27,25,.06),0 8px 24px -6px rgba(29,27,25,.18);transition:transform .2s ease,box-shadow .2s ease}
+.vthumb{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;flex:1;min-height:180px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface);box-shadow:0 1px 2px rgba(29,27,25,.06),0 8px 24px -6px rgba(29,27,25,.18);transition:transform .2s ease,box-shadow .2s ease}
 .vthumb img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .3s}
 .vthumb:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(29,27,25,.08),0 14px 32px -8px rgba(29,27,25,.26)}
 .vprev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:0;transition:opacity .2s}
@@ -324,7 +327,7 @@ h2.kicker{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:
 .entries.exp li{position:relative;padding-left:22px}
 .entries.exp li::before{content:"";position:absolute;left:0;top:16px;width:10px;height:10px;border-radius:2px;background:var(--c)}
 .bars{margin:22px 0 6px}
-.bars figcaption{font-size:13px;color:var(--muted);margin-bottom:8px}
+.bars figcaption{font-size:13px;color:var(--muted);margin-bottom:8px;max-width:78ch}
 .bars .bar{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 120px;align-items:center;gap:12px;width:100%;padding:5px 6px;border-radius:4px;font-size:14px}
 .bars .bar:hover,.bars .bar:focus-visible{background:var(--surface)}
 .bars .bar:focus-visible{outline:2px solid var(--accent)}
@@ -1379,10 +1382,10 @@ const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
 N.photos.forEach(g=>g.groups.forEach(gr=>gr.imgs.forEach(n=>caps[pad(n)]=`${g.ec}, ${g.site}. ${gr.cap}`)));
 const SG=[{k:'noneco',ec:'NONECO',loc:'Aluyan, Caduhaan, Cadiz City',imgs:[12,11,13,14,15,16]},{k:'noceco',ec:'NOCECO',loc:'Nailab, La Carlota City; Sibucao, Cauayan',imgs:[18,17,19,20,21,22]},{k:'noreco',ec:'NORECO I',loc:'Sitios Ilaya, Libtacon and Mantaliok',imgs:[23,24,25]}];
 const stacksHTML='<div class="stacks">'+SG.map(g=>`<div><button class="stack" data-lb="${pad(g.imgs[0])}" data-group="${g.k}" aria-label="Open ${g.imgs.length} field photos, ${g.ec}"><div class="pile"><img src="assets/img/${pad(g.imgs[0])}_t.jpg" alt="Field photo, ${g.ec}" loading="lazy"><span class="count">${g.imgs.length} photos</span></div><b>${g.ec}</b><span class="loc">${g.loc}</span></button>${g.imgs.slice(1).map(n=>`<span data-lb="${pad(n)}" data-group="${g.k}" hidden></span>`).join('')}</div>`).join('')+'</div>';
-$('#negros').innerHTML=`<div class="meta">8–12 July 2016 · Negros Island Region</div><h4 class="mt">Photovoltaic Mainstreaming projects, three electric cooperatives</h4>
+$('#negros').innerHTML=`<div class="meta">8–12 July 2016 · Negros Island Region</div><h3 class="mt">Photovoltaic Mainstreaming projects, three electric cooperatives</h3>
  ${stacksHTML}
  <button class="rbtn" type="button" data-rep="negros">Read the report <span aria-hidden="true">→</span></button>`;
-$('#infanta').innerHTML=`<div class="meta">19–21 July 2016 · Infanta, Pangasinan</div><h4 class="mt">HEART and SOUL Project: 267 solar home systems in two barangays</h4>
+$('#infanta').innerHTML=`<div class="meta">19–21 July 2016 · Infanta, Pangasinan</div><h3 class="mt">HEART and SOUL Project: 267 solar home systems in two barangays</h3>
  <p class="muted" style="font-size:14px;margin:0 0 6px">Assessed in Barangay Pita with DOE, NEA, the World Bank, and Innovation Energie Développement (IED).</p>
  <button class="rbtn" type="button" data-rep="infanta">Read the report <span aria-hidden="true">→</span></button>`;
 
