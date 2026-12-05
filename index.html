@@ -28,6 +28,7 @@
 <style>@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/public-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/public-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/public-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/public-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/newsreader-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/newsreader-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}</style>
 </head>
 <body>
+<script>document.documentElement.classList.add('mo')</script>
 
 <style>
 /* Layout: an appraisal dossier. Fixed index column on the left, one reading column on the right; registers instead of cards. */
@@ -43,6 +44,29 @@
 :root[data-theme="dark"] .vplay{color:#151311}
 input::placeholder{color:var(--muted);opacity:1}
 .biot p,.fieldbox>.muted{max-width:74ch}
+@media (prefers-reduced-motion:no-preference){
+ .mo .lede{animation:heroRise .65s cubic-bezier(.16,1,.3,1) .05s both}
+ .mo .figures{border-top-color:transparent;position:relative}
+ .mo .figures::before{content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:var(--ink);transform-origin:left;animation:ruleDraw .7s cubic-bezier(.16,1,.3,1) .3s both}
+ .mo .figures>a{animation:heroRise .55s cubic-bezier(.16,1,.3,1) both}
+ .mo .figures>a:nth-child(1){animation-delay:.42s}
+ .mo .figures>a:nth-child(2){animation-delay:.49s}
+ .mo .figures>a:nth-child(3){animation-delay:.56s}
+ .mo .figures>a:nth-child(4){animation-delay:.63s}
+ .mo .biow{animation:heroRise .6s cubic-bezier(.16,1,.3,1) .6s both}
+ [role="tabpanel"]:not([hidden]){animation:panelIn .22s cubic-bezier(.16,1,.3,1)}
+ @media (hover:hover){
+  .card,.cred,.deg{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s cubic-bezier(.16,1,.3,1)}
+  .card:hover,.deg:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(29,27,25,.22)}
+  .cred:hover{transform:translateY(-2px)}
+  .fieldhero img{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .fieldhero button:hover img{transform:scale(1.025)}
+ }
+}
+.cvbtn:active,.rbtn:active,.chip:active{transform:translateY(1px)}
+@keyframes heroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ruleDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -85,7 +109,7 @@ p{margin:0 0 14px;max-width:68ch}
 .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 32px}
 .figures div{padding:14px 16px 14px 0}
 .figures div+div{padding-left:16px;border-left:1px solid var(--rule)}
-.figures b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.2}
+.figures b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(30px,3.2vw,42px);line-height:1.1}
 .figures span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:4px}
 
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
@@ -206,7 +230,7 @@ details.plain .in ul,details.plain .in ol{margin:0 0 8px;padding-left:20px}
 @media (max-height:740px){.biow{grid-template-columns:minmax(0,1fr) 280px}}
 .biot{min-width:0}
 .vinl{margin:0;display:flex;flex-direction:column;min-height:0}
-.vthumb{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;flex:1;min-height:180px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface);box-shadow:0 1px 2px rgba(29,27,25,.06),0 8px 24px -6px rgba(29,27,25,.18);transition:transform .2s ease,box-shadow .2s ease}
+.vthumb{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;flex:1;min-height:180px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface);box-shadow:0 2px 4px rgba(29,27,25,.07),0 18px 48px -12px rgba(29,27,25,.26);transition:transform .2s ease,box-shadow .2s ease}
 .vthumb img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .3s}
 .vthumb:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(29,27,25,.08),0 14px 32px -8px rgba(29,27,25,.26)}
 .vprev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:0;transition:opacity .2s}
@@ -425,7 +449,7 @@ h2.kicker{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:
 /* typography and side-panel refinement */
 body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern","liga"}
 .figures b,.card .fig{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
-.figures b{font-size:clamp(26px,2.8vw,32px)}
+.figures b{font-size:clamp(34px,3vw,46px)}
 .card .fig{font-size:20px}
 .deg .yr{font-family:var(--display);font-weight:600}
 .cticks,.index a span:last-child{font-family:var(--body);font-variant-numeric:tabular-nums}
