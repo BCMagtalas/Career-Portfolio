@@ -802,6 +802,14 @@ tr.p.flash>td{animation:rowflash 2.6s ease-out}
  .ecb{width:44px;height:44px}
  .chip{position:relative}.chip::after{content:"";position:absolute;inset:-5px -2px}
 }
+@media (max-width:640px){
+ .controls input,.controls select,.more,.rbtn,.bars .bar{min-height:44px}
+ .card a,#analytics li a{display:inline-flex;align-items:center;min-height:44px}
+ .events details.web summary{min-height:44px;align-items:center}
+ #education .linkbtn{padding:11px 0;margin:-11px 0}
+ .scue>.sc-l::after,.scue>.sc-r::after{content:"";position:absolute;inset:-7px}
+ .reft{position:relative}.reft::before{content:"";position:absolute;inset:-11px -4px}
+}
 @media (min-width:961px){#portfolio .controls{flex-wrap:nowrap}#portfolio .controls input{flex:1 1 160px}#portfolio .controls select{flex:0 1 auto;min-width:0;text-overflow:ellipsis}}
 /* sentences people read sit at 14px or more; short labels stay small */
 .bars figcaption,.fieldhero figcaption,.ecar .adv .role,.ecar details.evx>summary,.cred small,.refd{font-size:14px}
@@ -874,8 +882,8 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
   .side .head{margin-bottom:12px}
   .side .head{display:flex;gap:16px;align-items:center}
   .side .portrait{width:72px;height:72px;margin:0}
-  .side>nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;min-width:0;background:var(--bg)}
-  .index{background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-top:0;border-bottom:1px solid var(--rule);margin:0 -16px 32px;padding:0 16px;scrollbar-width:none}
+  .side>nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;min-width:0;background:var(--bg);margin-bottom:32px}
+  .index{background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-top:0;border-bottom:1px solid var(--rule);margin:0 -16px;padding:0 16px;scrollbar-width:none}
   .index::-webkit-scrollbar{display:none}
   .index li{flex:0 0 auto}
   .index a{border:0;padding:12px 8px;white-space:nowrap}
