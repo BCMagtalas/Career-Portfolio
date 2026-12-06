@@ -1553,7 +1553,7 @@ document.querySelectorAll('#index,.ptabs,#fLeg,.gpills').forEach(el=>{
 <script>(()=>{/* hero valley: load three.js only after the page itself has loaded */
 const go=()=>{const c=navigator.connection,v=document.getElementById('vy');if(c&&c.saveData){document.documentElement.classList.add('vy-off');return}
  if(!v||getComputedStyle(v).display==='none')return;
- const s=document.createElement('script');s.type='module';s.src='assets/js/valley.js';s.onerror=()=>document.documentElement.classList.add('vy-off');document.body.appendChild(s)};
+ const s=document.createElement('script');s.type='module';s.src='assets/js/valley.js?v=509e84b0';/* bump v when valley.js changes */s.onerror=()=>document.documentElement.classList.add('vy-off');document.body.appendChild(s)};
 if(document.readyState==='complete')setTimeout(go,80);else addEventListener('load',()=>setTimeout(go,80))})()</script>
 </body>
 </html>
