@@ -13,11 +13,11 @@ const PAPER=new THREE.Color(bgCol());
 const FOG_NEAR=27,FOG_FAR=50;S.fog=new THREE.Fog(PAPER,FOG_NEAR,FOG_FAR);
 const cam=new THREE.PerspectiveCamera(20,1,1,140);
 // Framing: fit the valley's key sites into the space right of the lede (--vyl, a fraction of the width).
-const FITP=[],TGT=new THREE.Vector3(.7,.9,-4.4),fv=new THREE.Vector3();let L0=0,BF=0,HUDL=1e9,HUDB=0;
+const FITP=[],TGT=new THREE.Vector3(.7,.9,-4.4),fv=new THREE.Vector3();let L0=0,BF=0;
 function pose(az,el,rad=25.8){cam.position.set(TGT.x+Math.sin(az)*rad*Math.cos(el),TGT.y+rad*Math.sin(el),TGT.z+Math.cos(az)*rad*Math.cos(el));cam.lookAt(TGT)}
 function size(){const w=panel.clientWidth,h=panel.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
- // L0: share of the width taken by the lede and chips when they sit beside the scene (0 when stacked above it)
- {const pb=panel.getBoundingClientRect();let r=0;for(const el of document.querySelectorAll('.vyh>.lede,.vy-chips,.vy-hint')){const b=el.getBoundingClientRect();
+ // L0: share of the width taken by the lede when it sits beside the scene (0 when stacked above it)
+ {const pb=panel.getBoundingClientRect();let r=0;for(const el of document.querySelectorAll('.vyh>.lede')){const b=el.getBoundingClientRect();
   if(b.width&&b.bottom>pb.top+4&&b.top<pb.bottom-4)r=Math.max(r,b.right-pb.left+12)}L0=Math.min(.62,r/w);
   const col=panel.parentElement.getBoundingClientRect();BF=Math.min(.2,Math.max(0,(pb.right-col.right)/w))}
  panel.style.setProperty('--vyl',L0.toFixed(3));
@@ -366,19 +366,6 @@ const fogFade=p=>1-ss(FOG_NEAR-4,FOG_FAR,p.distanceTo(cam.position));
 const SUN_A=C('#ffe6c4'),SUN_B=C('#fff4e2'),SUN_C=C('#ffb06a'),HEMI_A=C('#fff4e4'),HEMI_C=C('#ffe0bd');
 const SUN_DA=new THREE.Vector3(-.62,.66,.3).normalize(),SUN_DC=new THREE.Vector3(-.82,.3,-.05).normalize(),sunDir=new THREE.Vector3();
 
-// ---------- source tags: appear as each source comes online, and near the pointer
-const tagsEl=document.getElementById('vytags');const ST={};
-const TAGS=[
- {c:'#2f8fd8',txt:()=> 'Hydro · dam and spillway',p:new THREE.Vector3(damX,RES+.55,DAMZ),on:()=>ST.hydro},
- {c:'#e4572e',txt:()=>ST.geo2>.5?'Geothermal · second unit':'Geothermal',p:new THREE.Vector3(P_GEO.x,P_GEO.h+.95,P_GEO.z),on:()=>1,trig:()=>ST.geo2>.5},
- {c:'#17a58f',txt:()=> 'Wind · ridge turbines',p:turbines[2].g.position.clone().add(new THREE.Vector3(0,1.85,0)),on:()=>ST.wind},
- {c:'#f0a500',txt:()=> 'Solar farm',p:new THREE.Vector3(SOL.x,H(SOL.x,SOL.z)+.45,SOL.z),on:()=>ST.solar},
- {c:'#4f9a3a',txt:()=> 'Battery storage',p:new THREE.Vector3(P_BATT.x,P_BATT.h+.42,P_BATT.z),on:()=>ST.batt},
- {c:'#5b4b40',txt:()=>ST.t<.64?'Coal plant':ST.t<.9?'Coal · winding down':'Former coal site · replanted',p:new THREE.Vector3(P_COAL.x,P_COAL.h+1.55,P_COAL.z),on:()=>1,trig:()=>ST.t>=.64,trig2:()=>ST.t>=.9},
- {c:'#d9a03a',txt:()=> 'Town · steady supply',p:new THREE.Vector3(1.2,P_TOWN.h+.55,3.3),on:()=>1}
-];
-TAGS.forEach(g=>{g.el=document.createElement('div');g.el.className='vy-tag';g.el.style.setProperty('--c',g.c);tagsEl.appendChild(g.el);g.was=0;g.at=-1e9;g.last='';g.a=0});
-const mixEls=[...document.querySelectorAll('#vymix i')];
 
 // ---------- interaction
 let tgt=0,T=0,lastMove=-1e9,px=.62,py=.5,cpx=.62,cpy=.5,inside=false;
@@ -390,10 +377,7 @@ panel.addEventListener('pointerleave',()=>{inside=false;lastMove=performance.now
 panel.addEventListener('pointercancel',()=>{inside=false;lastMove=performance.now()});
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(panel);
 
-const yr=document.getElementById('vypct'),cap=document.getElementById('vycap'),chips=[...document.querySelectorAll('.vy-chip')];
-const caps=[[0,'Coal on the coast carries the valley'],[.08,'The spillway runs; hydro joins geothermal'],[.2,'Turbines rise along the ridge'],[.34,'A second geothermal unit comes online'],
- [.42,'Solar rows unfold across the flats'],[.56,'Batteries settle in by the substation'],[.66,'The coal plant winds down'],[.87,'Coal retired; every village on the line']];
-const clock=new THREE.Clock();let autoT=0,capWant='',capTO=0;
+const clock=new THREE.Clock();let autoT=0;
 const smogEl=document.getElementById('vysmog'),SMOG_P=new THREE.Vector3(P_COAL.x-.6,P_COAL.h+1.1,P_COAL.z-.8);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 S.updateMatrixWorld(true);
@@ -480,10 +464,9 @@ function frame(){requestAnimationFrame(frame);if(!visible||document.hidden){cloc
  {const ca=gGeo.attributes.color;glowPts.forEach((g,i)=>{let a=1;if(g.v>=0){const l=villages[g.v].lit;a=l+.9*Math.sin(Math.PI*l)}
    a*=fogFade(g.p)*(.82+.18*Math.sin(time*2.1+i*1.7));ca.setXYZ(i,g.c.r*a*.7,g.c.g*a*.7,g.c.b*a*.7)});ca.needsUpdate=true}
 
- // --- clean share (illustrative, from the scene's own sources)
+ // --- live output per source (drives the power pulses)
  const windAvg=windSum/turbines.length,solAvg=solSum/sol.length,batAvg=batSum/BAT.length;
  const gGeoW=1+.6*clamp(geo2),gHyd=1.2*hydroK,gWind=1.5*windAvg,gSol=1.9*solAvg,gCoal=5*coalOn;
- const clean=gGeoW+gHyd+gWind+gSol,share=clean/(clean+gCoal);
  // --- pulses: spawn per source in proportion to its live output
  SRC.coal.rate=3.2*coalOn;SRC.geo.rate=1.0*gGeoW;SRC.hydro.rate=1.1*hydroK;SRC.wind.rate=1.5*windAvg;SRC.solar.rate=1.8*solAvg;SRC.batt.rate=.9*batAvg;
  for(const s of Object.values(SRC)){s.acc+=s.rate*dt;while(s.acc>=1){s.acc-=1;const f=pul.find(p=>!p.on);if(f){f.on=true;f.u=0;f.src=s}else break}}
@@ -496,41 +479,14 @@ function frame(){requestAnimationFrame(frame);if(!visible||document.hidden){cloc
     ca.setXYZW(i*TR+k,p.src.col.r,p.src.col.g,p.src.col.b,a)}});
   pa.needsUpdate=ca.needsUpdate=true}
 
- // --- mix bar (illustrative, from the scene's own sources)
- {const parts=[gCoal,gGeoW,gHyd,gWind,gSol],tot=parts.reduce((a,b)=>a+b,0);parts.forEach((v,i)=>mixEls[i].style.width=(v/tot*100).toFixed(2)+'%')}
  // --- coastal smog, clears as the coal plant winds down
  {const W=panel.clientWidth,Hh=panel.clientHeight;tmp.copy(SMOG_P).project(cam);
   smogEl.style.setProperty('--sx',((tmp.x+1)/2*W).toFixed(0)+'px');smogEl.style.setProperty('--sy',((1-tmp.y)/2*Hh).toFixed(0)+'px');
   smogEl.style.opacity=(.85*smokeK).toFixed(3)}
- // --- tags
- Object.assign(ST,{t,hydro:hydroK,geo2:clamp(geo2),wind:windAvg,solar:solAvg,batt:batAvg});
- {const W=panel.clientWidth,Hh=panel.clientHeight;
-  for(const g of TAGS){const on=g.on(),trig=g.trig?(g.trig()?1:0)+(g.trig2&&g.trig2()?1:0):(on>.5?1:0);
-   if(trig>g.was)g.at=now;g.was=trig;
-   tmp.copy(g.p).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*Hh;
-   const small=W*(1-L0)<640,near=inside&&!COARSE?ss(90,40,Math.hypot(x-px*W,y-py*Hh)):0,recent=small?1-ss(1900,2500,now-g.at):1-ss(3200,3900,now-g.at);
-   let a=Math.max(near,recent)*ss(.3,.6,on);
-   if(x<W*(L0+.03)||x>W-24||y<14||y>Hh-10)a=0;
-   g.ta=a;g.near=near;g.small=small;g.x=x;g.y=y}
-  // on small scenes, at most two labels at once: the newest
-  {const live=TAGS.filter(g=>g.ta>.01&&g.near<.01).sort((a,b)=>b.at-a.at);if(TAGS[0].small)live.slice(2).forEach(g=>g.ta=0)}
-  for(const g of TAGS){const x=g.x,y=g.y,a=g.ta;
-   g.a+=(a-g.a)*Math.min(1,dt*8);
-   const tx=g.txt();if(tx!==g.last){g.el.textContent=tx;g.last=tx}
-   g.w=g.el.offsetWidth||110;g.sx=clamp(x,g.w/2+6,W*(1-BF)-g.w/2-6);g.sy=y-6+(1-g.a)*6}
-  for(const g of TAGS)if(g.sy<HUDB&&g.sx+g.w/2>HUDL){g.sx=HUDL-g.w/2;if(g.sx-g.w/2<W*(L0+.03))g.a=0}
-  const vis=TAGS.filter(g=>g.a>.02).sort((a,b)=>b.sy-a.sy);
-  for(let i=0;i<vis.length;i++)for(let j=0;j<i;j++){const A=vis[i],B=vis[j];
-   if(Math.abs(A.sx-B.sx)<(A.w+B.w)/2+6&&Math.abs(A.sy-B.sy)<24)A.sy=B.sy-26}
-  for(const g of TAGS){g.el.style.opacity=g.a.toFixed(3);g.el.style.transform=`translate(${g.sx.toFixed(1)}px,${g.sy.toFixed(1)}px) translate(-50%,-100%)`}}
-
  // --- sea swell
  for(let i=0;i<seaP.count;i++){const x=sea0[i*3],z=sea0[i*3+2];seaP.setY(i,.012*Math.sin(x*2.3+time*1.3)+.009*Math.sin(z*3.1-time*1.05))}
  seaP.needsUpdate=true;sea.geometry.computeVertexNormals();
 
- // --- HUD
- yr.textContent=Math.round(share*100)+'%';let cc=caps[0][1];for(const[k,s]of caps)if(t>=k)cc=s;if(cc!==capWant){capWant=cc;cap.classList.add('out');clearTimeout(capTO);capTO=setTimeout(()=>{cap.textContent=capWant;cap.classList.remove('out')},330)}
- for(const ch of chips)ch.classList.toggle('on',t>=+ch.dataset.on);
 
  R.render(S,cam);if(!shown){shown=true;ROOT.classList.add('vy-live');panel.classList.add('on');size()}}
 let shown=false;
