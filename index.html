@@ -716,6 +716,43 @@ main>section{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
 }
 #field .fieldbox{margin:0;padding:0;border:0}
 .org{padding:13px 0 14px}.ometa{margin:2px 0 6px}.odesc{margin:0 0 8px}.roles li{padding:4px 0 4px 22px}.roles li::before{top:11px}.osee{margin-top:6px}
+/* Experience: dates in a left column, duties split by kind of work, roles linked to the timeline */
+#career .c1{--c:color-mix(in srgb,var(--accent) 22%,var(--rule))}
+#career .org{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:24px;padding:16px 0}
+#career .org>*{grid-column:2}
+#career .orgh{display:contents}
+#career .orgh .odate{grid-column:1;grid-row:1;padding-top:3px;white-space:normal;line-height:1.35}
+#career .orgh h3{grid-column:2;grid-row:1}
+#career .ometa{margin:2px 0 6px}
+#career .roles{margin:4px 0 10px}
+#career .roles li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:24px;align-items:baseline;padding:5px 0;margin-left:calc(-9.5rem - 24px);border-radius:3px;transition:background-color .18s ease}
+#career .roles li::before{display:none}
+#career .roles li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#career .rdate{grid-column:1;white-space:normal;line-height:1.35}
+#career .roles b{grid-column:2;position:relative;padding-left:22px;transition:opacity .18s ease}
+#career .roles b::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:2px;background:var(--c)}
+#career .duties{list-style:none;margin:2px 0 4px;padding:0;max-width:72ch}
+#career .duties li{margin:0 0 7px;font-size:15.5px;line-height:1.55}
+#career .duties .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+#career .lk{white-space:nowrap}
+#career .duties a{font-size:14px;font-weight:600;text-decoration:none;color:var(--accent)}
+#career .duties a span{font-weight:400;color:var(--muted)}
+#career .duties a:hover{text-decoration:underline}
+#career .ctrack i{transition:opacity .18s ease}
+#career.hl .ctrack i:not(.on){opacity:.28}
+#career.hl .roles li:not(.on) b{opacity:.55}
+#career .roles li.on{background:color-mix(in srgb,var(--c) 9%,transparent)}
+#career .ctip{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:12.5px;white-space:nowrap;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:1px 8px;pointer-events:none;opacity:0;transition:opacity .15s}
+#career.hl .ctip{opacity:1}
+#career .cticks{transition:opacity .15s}#career.hl .cticks{opacity:0}
+@media (prefers-reduced-motion:reduce){#career .ctrack i,#career .roles li,#career .roles b,#career .ctip{transition:none}}
+@media (max-width:640px){
+ #career .org{display:block}
+ #career .orgh{display:flex;flex-direction:column-reverse;gap:0}
+ #career .roles li{display:flex;flex-direction:column-reverse;margin-left:0;gap:0}
+ #career .rdate{padding-left:22px;font-size:13.5px}
+}
+@media print{#career .ctip{display:none}}
 @media screen{.ecar .adv p.cl{-webkit-line-clamp:4}.ecar .adv .ecmore{margin-top:auto;padding-top:8px}.ecar .adv p.cl+.ecmore,.ecar .adv p+.ecmore{margin-top:6px}.ecar .adv>li>div>:last-child{margin-bottom:0}}
 @media screen and (min-width:961px){.edu{gap:14px}.deg{padding:18px 24px}}
 .cwl{margin:0;font-size:14px;line-height:1.55;color:var(--ink);max-width:none}
@@ -946,24 +983,28 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
         <div class="cticks" id="cticks" aria-hidden="true"></div>
       </figure>
       <div class="org">
-        <div class="orgh"><h3>Department of Economy, Planning, and Development (DEPDev)</h3><span class="odate">September 2016 to present</span></div>
+        <div class="orgh"><h3>Department of Economy, Planning, and Development (DEPDev)</h3><span class="odate">Sep 2016 – present</span></div>
         <p class="ometa">Formerly the National Economic and Development Authority (NEDA) · Infrastructure Staff, Pasig City</p>
-        <p class="odesc">Appraises and evaluates energy, transport, and other infrastructure projects under the Investment Coordination Committee (ICC) review framework, at ICC or department level, including official development assistance (ODA) loans and public-private partnerships (PPPs), and reviews technical assistance proposals. Reviews bills and policies, represents DEPDev on inter-agency boards and technical working groups, and coordinates with multilateral development banks and development finance institutions.</p>
         <ul class="roles">
-          <li class="c4"><b>Supervising Economic Development Specialist</b><span class="rdate">January 2025 to present</span></li>
-          <li class="c3"><b>Senior Economic Development Specialist</b><span class="rdate">January 2020 to December 2024</span></li>
-          <li class="c2"><b>Economic Development Specialist</b><span class="rdate">September 2016 to December 2019</span></li>
+          <li class="c4" data-r="3" tabindex="0"><span class="rdate">Jan 2025 – present</span><b>Supervising Economic Development Specialist</b></li>
+          <li class="c3" data-r="2" tabindex="0"><span class="rdate">Jan 2020 – Dec 2024</span><b>Senior Economic Development Specialist</b></li>
+          <li class="c2" data-r="1" tabindex="0"><span class="rdate">Sep 2016 – Dec 2019</span><b>Economic Development Specialist</b></li>
         </ul>
-        <p class="osee">See <span class="nw"><a href="#portfolio">Appraisal portfolio</a> ·</span> <span class="nw"><a href="#policy">Policy and governance</a> ·</span> <span class="nw"><a href="#analytics">Analytics</a> ·</span> <span class="nw"><a href="#engagements">Engagements</a></span></p>
+        <ul class="duties">
+          <li><span class="lab">Appraisal</span>Appraises and evaluates energy, transport, and other infrastructure projects under the Investment Coordination Committee (ICC) review framework, at ICC or department level, including official development assistance (ODA) loans and public-private partnerships (PPPs), and reviews technical assistance proposals. <span class="lk"><a href="#portfolio">Appraisal portfolio <span>· 61</span></a> <a href="#analytics">Analytics <span>· 3</span></a></span></li>
+          <li><span class="lab">Policy</span>Reviews bills and policies, and represents DEPDev on inter-agency boards and technical working groups. <span class="lk"><a href="#policy">Policy and governance <span>· 63</span></a></span></li>
+          <li><span class="lab">Partners</span>Coordinates with multilateral development banks and development finance institutions. <span class="lk"><a href="#engagements">Engagements <span>· 6</span></a></span></li>
+        </ul>
       </div>
       <div class="org">
-        <div class="orgh"><h3>Department of Energy (DOE)</h3><span class="odate">December 2015 to August 2016</span></div>
+        <div class="orgh"><h3>Department of Energy (DOE)</h3><span class="odate">Dec 2015 – Aug 2016</span></div>
         <p class="ometa">Taguig City</p>
-        <p class="odesc">Supported renewable energy and rural electrification programs, including field evaluations of solar projects in remote areas with World Bank consultants.</p>
         <ul class="roles">
-          <li class="c1"><b>Science Research Specialist</b></li>
+          <li class="c1" data-r="0" tabindex="0"><span class="rdate"></span><b>Science Research Specialist</b></li>
         </ul>
-        <p class="osee">See <a href="#field">Field missions</a></p>
+        <ul class="duties">
+          <li>Supported renewable energy and rural electrification programs, including field evaluations of solar projects in remote areas with World Bank consultants. <span class="lk"><a href="#field">Field missions <span>· 2</span></a></span></li>
+        </ul>
       </div>
     </section>
 
@@ -1318,8 +1359,13 @@ const CTY={};let renderC=()=>{};
 document.addEventListener('click',e=>{const a=e.target.closest('.figures a[data-tab]');if(!a)return;const t=document.getElementById(a.dataset.tab);if(t&&t.getAttribute('aria-selected')!=='true')t.click()},true);
 /* career timeline */
 (()=>{const S=new Date(2015,11,1),E=new Date(2026,9,16),span=E-S,pc=d=>((d-S)/span*100).toFixed(2);
- const R=[['DOE',new Date(2015,11,1),new Date(2016,7,31),'c1'],['Economic Development Specialist',new Date(2016,8,1),new Date(2019,11,31),'c2'],['Senior',new Date(2020,0,1),new Date(2024,11,31),'c3'],['Supervising',new Date(2025,0,1),E,'c4']];
- $('#ctrack').innerHTML=R.map(([l,a,b,c])=>`<i class="${c}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%" title="${l}"></i>`).join('')+'<b class="now" style="left:100%" title="Present"></b>';
+ const R=[['Science Research Specialist, DOE',new Date(2015,11,1),new Date(2016,7,31),'c1'],['Economic Development Specialist',new Date(2016,8,1),new Date(2019,11,31),'c2'],['Senior Economic Development Specialist',new Date(2020,0,1),new Date(2024,11,31),'c3'],['Supervising Economic Development Specialist',new Date(2025,0,1),E,'c4']];
+ $('#ctrack').innerHTML=R.map(([l,a,b,c],i)=>`<i class="${c}" data-r="${i}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%"></i>`).join('')+'<b class="now" style="left:100%" title="Present"></b><span class="ctip" aria-hidden="true"></span>';
+ /* point at a role or a stretch of the bar and the other lights up */
+ const C=$('#career'),tip=$('#ctrack .ctip');
+ const on=r=>{C.classList.toggle('hl',r!=null);$$('[data-r]',C).forEach(e=>e.classList.toggle('on',e.dataset.r===r));
+  if(r!=null){const[l,a,b]=R[+r],W=tip.parentNode.clientWidth;tip.textContent=l;const h=tip.offsetWidth/2;tip.style.left=Math.min(W-h,Math.max(h,W*(+pc(a)+ +pc(b))/200))+'px'}else tip.style.left='50%'};
+ $$('[data-r]',C).forEach(e=>{e.addEventListener('pointerenter',()=>on(e.dataset.r));e.addEventListener('pointerleave',()=>on(null));e.addEventListener('focus',()=>on(e.dataset.r));e.addEventListener('blur',()=>on(null))});
  let tk='<span class="e0" style="left:0">Dec 2015</span><span class="e1" style="left:100%">Present</span>';for(let y=2018;y<=2024;y+=2)tk+=`<span class="y${y}" style="left:${pc(new Date(y,0,1))}%">${y}</span>`;$('#cticks').innerHTML=tk;
  })();
 
