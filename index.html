@@ -791,6 +791,7 @@ main>section{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
 /* Appraisal portfolio fits one screen: the sub-sector chart in two columns, the project list folded until asked for */
 .pane.closed>.controls,.pane.closed>.tablebox,.pane.closed>.sumline,.pane.closed>.sub,.pane.closed>#tnone,.pane.closed>.tcost{display:none}
 .pane.closed>.more{margin-top:10px}
+@media (min-width:961px){#portfolio .controls{flex-wrap:nowrap}#portfolio .controls input{flex:1 1 160px}#portfolio .controls select{flex:0 1 auto;min-width:0;text-overflow:ellipsis}}
 /* sentences people read sit at 14px or more; short labels stay small */
 .bars figcaption,.fieldhero figcaption,.ecar .adv .role,.ecar details.evx>summary,.cred small,.refd{font-size:14px}
 .bars .bv{font-variant-numeric:tabular-nums;font-size:14.5px;font-weight:500}
@@ -1305,7 +1306,7 @@ $('#fFin').innerHTML='<option value="">All financing</option>'+Object.keys(cols)
 let pall=false;
 const bySec=secs.map(s=>[s,D.projects.filter(p=>p.sector===s)]).map(([s,a])=>[s,a.reduce((x,p)=>x+p.cost,0),a.length]).sort((a,b)=>b[2]-a[2]||b[1]-a[1]);
 const [pRows,pOth]=grpSmall(bySec),smax=Math.max(...pRows.map(x=>x[2]));
-if(pOth.length)$('#fSec').insertAdjacentHTML('beforeend',`<option value="${OTH}">Others (${esc(pOth.join(', '))})</option>`);
+if(pOth.length)$('#fSec').insertAdjacentHTML('beforeend',`<option value="${OTH}" title="${esc(pOth.join(', '))}">Others</option>`);
 $('#secbars').innerHTML=pRows.map(([s,v,n])=>`<button type="button" class="bar" data-s="${esc(s)}" aria-pressed="false" title="${esc(s===OTH?'Others ('+pOth.join(', ')+')':s)}: ${n} project${n>1?'s':''}, USD ${fmt(v)} million"><span class="bl">${esc(s)}</span><span class="bt"><i style="--w:${(n/smax*100).toFixed(2)}%"></i></span><span class="bv">${n} project${n>1?'s':''}<small> · USD ${fmt(v)}</small></span></button>`).join('');
 $('#secbars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;pall=true;$('#fSec').value=$('#fSec').value===b.dataset.s?'':b.dataset.s;renderP();$('#pbody').closest('.tablebox').scrollIntoView({block:'nearest',behavior:'smooth'})});
 $('#pmore').addEventListener('click',()=>{pall=!pall;if(!pall){$('#q').value='';$('#fSec').value='';$('#fFin').value=''}renderP();if(pall)$('#q').focus({preventScroll:true});else goTo($('#portfolio'))});
@@ -1378,7 +1379,7 @@ const CTY={};let renderC=()=>{},call=false;
  const S=a=>a.reduce((x,y)=>x+(+y.cost),0);
  sum(['#tatot','#tasplit','#talegend'],[['Programs and policy-based loans',S(D.loans),D.loans.length],['Technical assistance and grants',S(D.ta),D.ta.length]],['program','programs']);
  const all=[...D.ta,...D.loans],secs=[...new Set(all.map(x=>x.sector))].map(s=>{const a=all.filter(x=>x.sector===s);return [s,S(a),a.length]}).sort((a,b)=>b[2]-a[2]||b[1]-a[1]),[tRows,tO]=grpSmall(secs),mx=Math.max(...tRows.map(s=>s[2]));tOth=tO;
- if(tOth.length)$('#tSec').insertAdjacentHTML('beforeend',`<option value="${OTH}">Others (${esc(tOth.join(', '))})</option>`);
+ if(tOth.length)$('#tSec').insertAdjacentHTML('beforeend',`<option value="${OTH}" title="${esc(tOth.join(', '))}">Others</option>`);
  $('#tabars').innerHTML=tRows.map(([s,v,n])=>`<button type="button" class="bar" data-s="${esc(s)}" aria-pressed="false" title="${esc(s===OTH?'Others ('+tOth.join(', ')+')':s)}: ${n} program${n>1?'s':''}, USD ${fmt(v)} million"><span class="bl">${esc(s)}</span><span class="bt"><i style="--w:${(n/mx*100).toFixed(2)}%"></i></span><span class="bv">${n} program${n>1?'s':''}<small> · USD ${fmt(v)}</small></span></button>`).join('');
  $('#tabars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;tall=true;$('#tSec').value=$('#tSec').value===b.dataset.s?'':b.dataset.s;renderT();$('#tsub').scrollIntoView({block:'nearest',behavior:'smooth'})});renderT();
  const g=n=>D.consult.filter(c=>n.includes(String(c.no)));
