@@ -791,11 +791,6 @@ main>section{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
 /* Appraisal portfolio fits one screen: the sub-sector chart in two columns, the project list folded until asked for */
 .pane.closed>.controls,.pane.closed>.tablebox,.pane.closed>.sumline,.pane.closed>.sub,.pane.closed>#tnone,.pane.closed>.tcost{display:none}
 .pane.closed>.more{margin-top:10px}
-@media (min-width:961px){
- #secbars,#tabars,#cbars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(var(--rows,4),auto);grid-auto-flow:column;column-gap:32px}
- :is(#secbars,#tabars,#cbars) .bar{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:3px 6px}
- :is(#secbars,#tabars,#cbars) .bt{grid-column:1/-1;grid-row:2;height:8px}
-}
 /* sentences people read sit at 14px or more; short labels stay small */
 .bars figcaption,.fieldhero figcaption,.ecar .adv .role,.ecar details.evx>summary,.cred small,.refd{font-size:14px}
 .bars .bv{font-variant-numeric:tabular-nums;font-size:14.5px;font-weight:500}
@@ -1303,19 +1298,20 @@ const byCat=Object.keys(cols).map(k=>[k,D.projects.filter(p=>p.cat===k).reduce((
 $('#ptot').innerHTML=`<b>USD ${fmt(tot)} million</b> across ${D.projects.length} projects`;
 $('#split').innerHTML=byCat.map(([k,v])=>`<i style="width:${v/tot*100}%;background:${cols[k]}" title="${k}"></i>`).join('');
 $('#legend').innerHTML=byCat.map(([k,v])=>{const n=D.projects.filter(p=>p.cat===k).length;return `<span class="lg" style="--c:${cols[k]}"><span class="lk">${k}</span><b class="num">${fmt(v)}</b><small><span class="nw">USD million ·</span> <span class="nw">${Math.round(v/tot*100)}% ·</span> <span class="nw">${n} project${n>1?'s':''}</span></small></span>`}).join('');
+const OTH='Others',grpSmall=rows=>{const sm=rows.filter(r=>r[2]===1);if(sm.length<2)return[rows,[]];return[[...rows.filter(r=>r[2]>1),[OTH,sm.reduce((a,r)=>a+r[1],0),sm.length]],sm.map(r=>r[0])]};
 const secs=[...new Set(D.projects.map(p=>p.sector))].sort();
 $('#fSec').innerHTML='<option value="">All sub-sectors</option>'+secs.map(s=>`<option>${esc(s)}</option>`).join('');
 $('#fFin').innerHTML='<option value="">All financing</option>'+Object.keys(cols).map(s=>`<option>${s}</option>`).join('');
 let pall=false;
 const bySec=secs.map(s=>[s,D.projects.filter(p=>p.sector===s)]).map(([s,a])=>[s,a.reduce((x,p)=>x+p.cost,0),a.length]).sort((a,b)=>b[2]-a[2]||b[1]-a[1]);
-const smax=Math.max(...bySec.map(x=>x[2]));
-$('#secbars').style.setProperty('--rows',Math.ceil(bySec.length/2));
-$('#secbars').innerHTML=bySec.map(([s,v,n])=>`<button type="button" class="bar" data-s="${esc(s)}" aria-pressed="false" title="${esc(s)}: ${n} project${n>1?'s':''}, USD ${fmt(v)} million"><span class="bl">${esc(s)}</span><span class="bt"><i style="--w:${(n/smax*100).toFixed(2)}%"></i></span><span class="bv">${n} project${n>1?'s':''}<small> · USD ${fmt(v)}</small></span></button>`).join('');
+const [pRows,pOth]=grpSmall(bySec),smax=Math.max(...pRows.map(x=>x[2]));
+if(pOth.length)$('#fSec').insertAdjacentHTML('beforeend',`<option value="${OTH}">Others (${esc(pOth.join(', '))})</option>`);
+$('#secbars').innerHTML=pRows.map(([s,v,n])=>`<button type="button" class="bar" data-s="${esc(s)}" aria-pressed="false" title="${esc(s===OTH?'Others ('+pOth.join(', ')+')':s)}: ${n} project${n>1?'s':''}, USD ${fmt(v)} million"><span class="bl">${esc(s)}</span><span class="bt"><i style="--w:${(n/smax*100).toFixed(2)}%"></i></span><span class="bv">${n} project${n>1?'s':''}<small> · USD ${fmt(v)}</small></span></button>`).join('');
 $('#secbars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;pall=true;$('#fSec').value=$('#fSec').value===b.dataset.s?'':b.dataset.s;renderP();$('#pbody').closest('.tablebox').scrollIntoView({block:'nearest',behavior:'smooth'})});
 $('#pmore').addEventListener('click',()=>{pall=!pall;if(!pall){$('#q').value='';$('#fSec').value='';$('#fFin').value=''}renderP();if(pall)$('#q').focus({preventScroll:true});else goTo($('#portfolio'))});
 function renderP(){
   const q=$('#q').value.trim().toLowerCase(),s=$('#fSec').value,f=$('#fFin').value;
-  const LL=D.projects.filter(p=>(!s||p.sector===s)&&(!f||p.cat===f)&&(!q||(p.title+' '+p.desc+' '+p.fin+' '+p.sector).toLowerCase().includes(q))).slice().sort((a,b)=>$('#fSort').value==='cost'?b.cost-a.cost:a.no-b.no);
+  const LL=D.projects.filter(p=>(!s||(s===OTH?pOth.includes(p.sector):p.sector===s))&&(!f||p.cat===f)&&(!q||(p.title+' '+p.desc+' '+p.fin+' '+p.sector).toLowerCase().includes(q))).slice().sort((a,b)=>$('#fSort').value==='cost'?b.cost-a.cost:a.no-b.no);
   const filt=q||s||f,L=LL;
   $('#pane-projects').classList.toggle('closed',!pall);
   const pm=$('#pmore');pm.textContent=pall?'Hide the project list':`Show all ${D.projects.length} projects`;pm.setAttribute('aria-expanded',pall);
@@ -1337,11 +1333,11 @@ $('#tSec').innerHTML='<option value="">All sectors</option>'+tSecs.map(x=>`<opti
 ['tbody','lbody2'].forEach(id=>{const tb=$('#'+id);
   tb.addEventListener('click',e=>{const r=e.target.closest('tr.p');if(!r)return;const d=r.nextElementSibling;d.hidden=!d.hidden;r.classList.toggle('open',!d.hidden);(r.querySelector('.rowbtn')||r).setAttribute('aria-expanded',!d.hidden)});
   tb.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.p')){e.preventDefault();e.target.click()}});});
-let tall=false;
+let tall=false,tOth=[];
 function renderT(){
   const q=$('#tq').value.trim().toLowerCase(),sc=$('#tSec').value,ty=$('#tType').value,so=$('#tSort').value,filt=q||sc||ty;let shown=0;
   Object.keys(TL).forEach(k=>{const all=TL[k],id=TB[k];
-    const L=(ty&&ty!==k)?[]:all.filter(p=>(!sc||p.sector===sc)&&(!q||(p.title+' '+p.ref+' '+p.desc+' '+p.fin+' '+p.sector).toLowerCase().includes(q))).slice().sort((a,b)=>so==='cost'?b.cost-a.cost:a.no-b.no);
+    const L=(ty&&ty!==k)?[]:all.filter(p=>(!sc||(sc===OTH?tOth.includes(p.sector):p.sector===sc))&&(!q||(p.title+' '+p.ref+' '+p.desc+' '+p.fin+' '+p.sector).toLowerCase().includes(q))).slice().sort((a,b)=>so==='cost'?b.cost-a.cost:a.no-b.no);
     shown+=L.length;$('#'+(k==='ta'?'tsub':'lsub')).hidden=!L.length;
     $('#'+id).innerHTML=L.map(p=>`<tr class="p"><td class="n">${p.no}</td><td class="t"><button class="rowbtn tt" type="button" aria-expanded="false">${esc(p.title)}</button><div class="muted" style="font-size:13px;font-weight:400">${esc(p.ref)}</div></td><td class="hide-sm">${esc(p.sector)}</td><td class="hide-sm">${esc(p.appr||'')}</td><td class="r num">${fmt(p.cost)}</td></tr><tr class="d" hidden><td colspan="5">${p.desc}<p><b>Financing:</b> ${esc(p.fin)}</p></td></tr>`).join('');
     $('#'+id+'c').textContent=filt?`${L.length} of ${all.length} programs shown`:all.length+(all.length===1?' program':' programs');
@@ -1381,14 +1377,15 @@ const CTY={};let renderC=()=>{},call=false;
   L.innerHTML=cats.map((c,i)=>{const p=c[1]/T*100;return `<span class="lg" style="--c:${C[i]}"><span class="lk">${c[0]}</span><b class="num">${fmt(c[1])}</b><small><span class="nw">USD million ·</span> <span class="nw">${p<1?'<1':Math.round(p)}% ·</span> <span class="nw">${c[2]} ${c[2]>1?noun[1]:noun[0]}</span></small></span>`}).join('')};
  const S=a=>a.reduce((x,y)=>x+(+y.cost),0);
  sum(['#tatot','#tasplit','#talegend'],[['Programs and policy-based loans',S(D.loans),D.loans.length],['Technical assistance and grants',S(D.ta),D.ta.length]],['program','programs']);
- const all=[...D.ta,...D.loans],secs=[...new Set(all.map(x=>x.sector))].map(s=>{const a=all.filter(x=>x.sector===s);return [s,S(a),a.length]}).sort((a,b)=>b[2]-a[2]||b[1]-a[1]),mx=Math.max(...secs.map(s=>s[2]));
- $('#tabars').style.setProperty('--rows',Math.ceil(secs.length/2));$('#tabars').innerHTML=secs.map(([s,v,n])=>`<button type="button" class="bar" data-s="${esc(s)}" aria-pressed="false" title="${esc(s)}: ${n} program${n>1?'s':''}, USD ${fmt(v)} million"><span class="bl">${esc(s)}</span><span class="bt"><i style="--w:${(n/mx*100).toFixed(2)}%"></i></span><span class="bv">${n} program${n>1?'s':''}<small> · USD ${fmt(v)}</small></span></button>`).join('');
+ const all=[...D.ta,...D.loans],secs=[...new Set(all.map(x=>x.sector))].map(s=>{const a=all.filter(x=>x.sector===s);return [s,S(a),a.length]}).sort((a,b)=>b[2]-a[2]||b[1]-a[1]),[tRows,tO]=grpSmall(secs),mx=Math.max(...tRows.map(s=>s[2]));tOth=tO;
+ if(tOth.length)$('#tSec').insertAdjacentHTML('beforeend',`<option value="${OTH}">Others (${esc(tOth.join(', '))})</option>`);
+ $('#tabars').innerHTML=tRows.map(([s,v,n])=>`<button type="button" class="bar" data-s="${esc(s)}" aria-pressed="false" title="${esc(s===OTH?'Others ('+tOth.join(', ')+')':s)}: ${n} program${n>1?'s':''}, USD ${fmt(v)} million"><span class="bl">${esc(s)}</span><span class="bt"><i style="--w:${(n/mx*100).toFixed(2)}%"></i></span><span class="bv">${n} program${n>1?'s':''}<small> · USD ${fmt(v)}</small></span></button>`).join('');
  $('#tabars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;tall=true;$('#tSec').value=$('#tSec').value===b.dataset.s?'':b.dataset.s;renderT();$('#tsub').scrollIntoView({block:'nearest',behavior:'smooth'})});renderT();
  const g=n=>D.consult.filter(c=>n.includes(String(c.no)));
  const FS=g(['1','2','8']),MP=g(['3','4','5','6','7','12']),DP=g(['9','10','11']);
  FS.forEach(c=>CTY[c.no]='Feasibility studies');MP.forEach(c=>CTY[c.no]='Master plans');DP.forEach(c=>CTY[c.no]='Development plans');
  const cb=[['Master plans',S(MP),MP.length],['Development plans',S(DP),DP.length],['Feasibility studies',S(FS),FS.length]].sort((a,b)=>b[2]-a[2]||b[1]-a[1]),cm=Math.max(...cb.map(x=>x[2]));
- $('#cbars').style.setProperty('--rows',Math.ceil(cb.length/2));$('#cbars').innerHTML=cb.map(([s,v,n])=>`<button type="button" class="bar" data-s="${s}" aria-pressed="false" title="${s}: ${n} ${n>1?'studies':'study'}, USD ${fmt(v)} million"><span class="bl">${s}</span><span class="bt"><i style="--w:${(n/cm*100).toFixed(2)}%"></i></span><span class="bv">${n} ${n>1?'studies':'study'}<small> · USD ${fmt(v)}</small></span></button>`).join('');
+ $('#cbars').innerHTML=cb.map(([s,v,n])=>`<button type="button" class="bar" data-s="${s}" aria-pressed="false" title="${s}: ${n} ${n>1?'studies':'study'}, USD ${fmt(v)} million"><span class="bl">${s}</span><span class="bt"><i style="--w:${(n/cm*100).toFixed(2)}%"></i></span><span class="bv">${n} ${n>1?'studies':'study'}<small> · USD ${fmt(v)}</small></span></button>`).join('');
  $('#cbars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;call=true;$('#cType').value=$('#cType').value===b.dataset.s?'':b.dataset.s;renderC();$('#cbody').closest('.tablebox').scrollIntoView({block:'nearest',behavior:'smooth'})});
  sum(['#ctot','#csplit','#clegend'],[['Master plans',S(MP),MP.length],['Development plans',S(DP),DP.length],['Feasibility studies',S(FS),FS.length]],['study','studies']);
  $('#ctot').insertAdjacentHTML('beforeend',' · 2 administered through completion');
