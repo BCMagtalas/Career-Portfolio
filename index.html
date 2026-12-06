@@ -791,6 +791,17 @@ main>section{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
 /* Appraisal portfolio fits one screen: the sub-sector chart in two columns, the project list folded until asked for */
 .pane.closed>.controls,.pane.closed>.tablebox,.pane.closed>.sumline,.pane.closed>.sub,.pane.closed>#tnone,.pane.closed>.tcost{display:none}
 .pane.closed>.more{margin-top:10px}
+tr.p.flash>td{animation:rowflash 2.6s ease-out}
+@keyframes rowflash{0%,35%{background:var(--accent-soft)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){tr.p.flash>td{animation:none;background:var(--accent-soft)}}
+.ecar .adv>li>button:focus-visible{outline-offset:-3px}
+@media (max-width:640px){
+ #education .thesis a{padding:13px 0}
+ #engagements .linkbtn,footer .linkbtn{padding:11px 0;margin:-11px 0}
+ .ecar .adv .ecmore{padding:12px 0;margin:-6px 0 -12px}
+ .ecb{width:44px;height:44px}
+ .chip{position:relative}.chip::after{content:"";position:absolute;inset:-5px -2px}
+}
 @media (min-width:961px){#portfolio .controls{flex-wrap:nowrap}#portfolio .controls input{flex:1 1 160px}#portfolio .controls select{flex:0 1 auto;min-width:0;text-overflow:ellipsis}}
 /* sentences people read sit at 14px or more; short labels stay small */
 .bars figcaption,.fieldhero figcaption,.ecar .adv .role,.ecar details.evx>summary,.cred small,.refd{font-size:14px}
@@ -996,9 +1007,9 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
       <p class="kicker">Selected work</p>
       <h2>Highlights</h2>
       <div class="cards">
-        <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Energy · PPP appraisal lead</div><h3>Agus-Pulangi Hydroelectric Power Plants Rehabilitation and Asset Management Project</h3><div class="fig">USD 512 million</div><p>Led the public-private partnership (PPP) appraisal of the Agus-Pulangi hydropower complex, a major source of clean power for the Mindanao grid.</p><a href="#portfolio" data-goto="projects">See in portfolio →</a></article>
-        <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/></svg>Climate finance · Policy-based loan</div><h3>Climate Change Action Program, Subprogram 3</h3><div class="fig">USD 650 million</div><p>Assessed the Asian Development Bank (ADB) policy-based loan, cofinanced by the Asian Infrastructure Investment Bank, Agence Française de Développement, and the Japan International Cooperation Agency, ahead of loan negotiations.</p><a href="#portfolio" data-goto="ta">See in portfolio →</a></article>
-        <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Transport · PPP risk</div><h3>PPP transport portfolio</h3><div class="fig">USD 10 billion in contracts</div><p>Led the risk assessment of eight PPP transport projects and built mitigation into their contracts.</p><a href="#portfolio" data-goto="projects">See in portfolio →</a></article>
+        <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Energy · PPP appraisal lead</div><h3>Agus-Pulangi Hydroelectric Power Plants Rehabilitation and Asset Management Project</h3><div class="fig">USD 512 million</div><p>Led the public-private partnership (PPP) appraisal of the Agus-Pulangi hydropower complex, a major source of clean power for the Mindanao grid.</p><a href="#portfolio" data-goto="projects" data-row="33">See in portfolio →</a></article>
+        <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/></svg>Climate finance · Policy-based loan</div><h3>Climate Change Action Program, Subprogram 3</h3><div class="fig">USD 650 million</div><p>Assessed the Asian Development Bank (ADB) policy-based loan, cofinanced by the Asian Infrastructure Investment Bank, Agence Française de Développement, and the Japan International Cooperation Agency, ahead of loan negotiations.</p><a href="#portfolio" data-goto="ta" data-row="1">See in portfolio →</a></article>
+        <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Transport · PPP risk</div><h3>PPP transport portfolio</h3><div class="fig">USD 10 billion in contracts</div><p>Led the risk assessment of eight PPP transport projects and built mitigation into their contracts.</p><a href="#portfolio" data-goto="projects" data-fin="PPP">See in portfolio →</a></article>
         <article class="card"><div class="k"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics · R</div><h3>Regional Infrastructure Development Index</h3><div class="fig">First in the Philippines</div><p>Directed the team of ADB consultants and DEPDev specialists that built the country’s first composite infrastructure index.</p><a href="#analytics">See in analytics →</a></article>
       </div>
     </section>
@@ -1362,6 +1373,7 @@ $('#tclear').addEventListener('click',()=>{$('#tq').value='';$('#tSec').value=''
  pv.onclick=()=>tr.scrollBy({left:-step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  nx.onclick=()=>tr.scrollBy({left:step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+ tr.addEventListener('focusin',e=>{const li=e.target.closest('li');if(!li||e.target===tr)return;const a=li.getBoundingClientRect(),b=tr.getBoundingClientRect();if(a.left<b.left-1||a.right>b.right+1)tr.scrollBy({left:a.left-b.left,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
  tr.addEventListener('keydown',e=>{if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});tr.tabIndex=0;
  const clamp=()=>L.forEach(li=>{const p=li.querySelector(':scope>div>p');if(!p||p.dataset.c)return;p.classList.add('cl');if(p.scrollHeight>p.clientHeight+2){p.dataset.c=1;const b=document.createElement('button');b.type='button';b.className='ecmore';b.textContent='Read more';b.setAttribute('aria-expanded','false');b.onclick=()=>{const o=p.classList.toggle('cl');b.textContent=o?'Read more':'Show less';b.setAttribute('aria-expanded',!o)};p.after(b)}else p.classList.remove('cl')});
  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{clamp();upd()});upd();
@@ -1453,7 +1465,16 @@ addEventListener('beforeprint',()=>window.preparePrint());
 const ptabs=[...document.querySelectorAll('#portfolio .ptabs [role=tab]')];
 function ptab(id,focus){ptabs.forEach(b=>{const on=b.id==='tab-'+id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()})}
 ptabs.forEach((b,i)=>{b.addEventListener('click',()=>ptab(b.id.slice(4)));b.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%ptabs.length;if(e.key==='ArrowLeft')j=(i-1+ptabs.length)%ptabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=ptabs.length-1;if(j!==null){e.preventDefault();ptab(ptabs[j].id.slice(4),true)}})});
-document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',()=>ptab(a.dataset.goto)));
+/* Highlights: open the tab and its list, then bring the card's own project into view */
+document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{const t=a.dataset.goto,no=a.dataset.row,fin=a.dataset.fin;ptab(t);
+ if(!no&&!fin)return;e.preventDefault();navStop();const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+ if(t==='projects'){pall=true;$('#q').value='';$('#fSec').value='';$('#fFin').value=fin||'';$('#fSort').value='no';renderP()}
+ else{tall=true;$('#tq').value='';$('#tSec').value='';$('#tType').value='';$('#tSort').value='no';renderT()}
+ if(!no){$('#pane-projects .controls').scrollIntoView({block:'start',behavior:rm});return}
+ const tr=[...$(t==='projects'?'#pbody':'#lbody2').querySelectorAll('tr.p')].find(r=>r.querySelector('td.n').textContent.trim()===no);if(!tr)return;
+ if(tr.nextElementSibling&&tr.nextElementSibling.hidden)tr.click();
+ tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');
+ tr.scrollIntoView({block:'center',behavior:rm});(tr.querySelector('.rowbtn')||tr).focus({preventScroll:true})}));
 
 /* legislation */
 const LG=[...D.legis25.map((x,i)=>({recent:true,pv:[2,0,11].indexOf(i),title:x.title,ref:x.ref,desc:x.desc,sector:x.sector,link:x.link,kind:x.kind})),
@@ -1553,9 +1574,11 @@ rep.addEventListener('click',e=>{if(e.target===rep)rep.close()});
 rep.addEventListener('close',()=>{document.body.style.overflow='';rep._from&&rep._from.focus()});
 
 /* lightbox */
+document.querySelectorAll('#engagements .adv>li').forEach((li,i)=>li.querySelectorAll('[data-lb]').forEach(b=>{if(!b.dataset.group)b.dataset.group='eng'+i}));
+document.querySelectorAll('.fieldhero [data-lb]').forEach(b=>{if(!b.dataset.group)b.dataset.group='fhero'});
 const lb=$('#lb'),lbi=$('img',lb),lbc=$('.cap',lb);let list=[],k=0;
 const alts={waseda_tor:'Transcript of Academic Record and Certificate of Completion, Waseda University, MA in International Relations, 15 September 2024 (A+ subjects highlighted)',diploma:'Diploma, Bachelor of Science in Electrical Engineering, University of the Philippines Los Baños, 1 August 2014',sipa_cert1:'Certificate, First SIPA Southeast Asia Training Seminar, 28 April–2 May 2025',sipa_cert2:'Certificate, Second SIPA Southeast Asia Training Seminar, 28 July–1 August 2025',sipa_cert3:'Certificate, Third SIPA Southeast Asia Training Seminar, 22–26 February 2026',prc:'Registered Electrical Engineers Licensure Examination rating, April 2015',ccg_flex:'Energy and Flexibility Modelling certificate',ccg_mppe:'Modelling, Policy and Political Economy certificate',img26:'CP3P certificate',img28:'Certified Flexible Power System Specialist certificate',img29:'Certified Green Finance Specialist certificate'};
-function show(){const b=list[k],id=b.dataset.lb,im=$('img',b);lbi.src='assets/img/'+id+'.jpg';lbi.alt=im?im.alt:(alts[id]||'');lbc.textContent=caps[id]||lbi.alt}
+function show(){$$('.pv,.nx',lb).forEach(x=>x.style.display=list.length<2?'none':'');const b=list[k],id=b.dataset.lb,im=$('img',b);lbi.src='assets/img/'+id+'.jpg';lbi.alt=im?im.alt:(alts[id]||'');lbc.textContent=caps[id]||lbi.alt}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;opener=b;document.querySelector('.wrap').inert=true;document.body.style.overflow='hidden';list=b.dataset.group?[...document.querySelectorAll(`[data-group="${b.dataset.group}"]`)]:[...b.closest('section').querySelectorAll('[data-lb]')];k=list.indexOf(b);show();lb.hidden=false;$('.x',lb).focus()});
 let opener=null;function close(){lb.hidden=true;document.querySelector('.wrap').inert=false;document.body.style.overflow='';opener&&opener.focus()}
 $('.x',lb).onclick=close;$('.pv',lb).onclick=()=>{k=(k-1+list.length)%list.length;show()};$('.nx',lb).onclick=()=>{k=(k+1)%list.length;show()};
@@ -1597,7 +1620,7 @@ const navFix=()=>{if(!navT||performance.now()>navT.until)return navStop();const 
 new ResizeObserver(navFix).observe(document.body);
 window.goTo=(el,focus)=>{if(!el)return;navT={el,until:Infinity};navFix();[100,300,700,1500,3000,5000].forEach(t=>setTimeout(navFix,t));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{navFix();setTimeout(navFix,100)});
  if(focus){const h=el.querySelector('h2')||el;h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.getAttribute('href').length<2)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;
  e.preventDefault();history.replaceState(null,'','#'+el.id);goTo(el,true)});
 if(location.hash&&document.getElementById(location.hash.slice(1)))addEventListener('load',()=>goTo(document.getElementById(location.hash.slice(1))));
 
