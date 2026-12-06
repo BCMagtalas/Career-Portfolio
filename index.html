@@ -67,6 +67,54 @@ input::placeholder{color:var(--muted);opacity:1}
 @keyframes heroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ruleDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Hero: energy-mix valley. A live 3D scene beside the lede; it melts into the page with masks and paper-coloured scrims. */
+.vyq{container:vyq/inline-size}
+.vyh{position:relative;min-height:318px;margin-bottom:26px;--vyb:clamp(0px,calc((100vw - 1180px)/2 - 24px),120px)}
+.vyh>.kicker,.vyh>.lede,.vy-chips,.vy-hud,.vy-hint{position:relative;z-index:1}
+.vyh .lede{max-width:15.6em;margin-bottom:18px}
+.vy{position:absolute;z-index:0;top:-40px;bottom:-22px;left:0;right:calc(-1*var(--vyb));--vyl:.5;overflow:hidden;touch-action:pan-y;cursor:ew-resize;opacity:0;transition:opacity 1.1s cubic-bezier(.16,1,.3,1)}
+.vy.on{opacity:1}
+.vy canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+ --ma:calc(max(0,var(--vyl) - .2)*100%);--mb:calc(max(.1,var(--vyl) + .03)*100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent var(--ma),#000 var(--mb),#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 85%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent var(--ma),#000 var(--mb),#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 85%,transparent 100%);
+ mask-composite:intersect}
+.vy-scrim,.vy-smog,.vy-tags{position:absolute;inset:0;pointer-events:none}
+.vy-scrim{background:linear-gradient(90deg,var(--bg) calc(max(0,var(--vyl) - .08)*100%),transparent calc((var(--vyl) + .03)*100%))}
+.vy-smog{mix-blend-mode:multiply;opacity:0;background:radial-gradient(250px 160px at var(--sx,70%) var(--sy,40%),rgba(140,122,100,.55),rgba(160,146,126,.25) 55%,rgba(160,146,126,0) 100%)}
+.vy-tags{z-index:1}
+.vy-tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:3px 8px 3px 7px;border-radius:11px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 1px 6px rgba(60,48,36,.16);font-size:11.5px;line-height:1.4;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:5px;opacity:0;will-change:transform,opacity}
+.vy-tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+.vy-hud{display:none;align-items:center;gap:14px;margin:0 0 16px;width:max-content;max-width:100%}
+.vy-live .vy-hud{display:flex}
+.vy-pct{font-family:var(--display);font-weight:600;font-size:44px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;min-width:2.6em}
+.vy-k{font-size:12px;color:var(--muted);line-height:1.3}
+.vy-mix{display:flex;width:230px;height:8px;margin:6px 0 0;border-radius:4px;overflow:hidden;background:var(--rule)}
+.vy-mix i{display:block;height:100%}
+.vy-cap{font-size:13px;color:var(--ink);margin-top:6px;min-height:18px;line-height:1.35;white-space:nowrap;transition:opacity .35s}.vy-cap.out{opacity:0}
+.vy-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,max-content);gap:7px 18px;width:max-content;max-width:100%}
+.vy-chip{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.3;color:var(--ink);transition:color .5s}
+.vy-chip b{flex:none;width:24px;height:24px;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--c);color:var(--t,#fff);transition:background .5s,color .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.vy-live .vy-chip:not(.on){color:var(--muted)}
+.vy-live .vy-chip:not(.on) b{background:var(--rule);color:var(--muted)}
+.vy-live .vy-chip.on b{transform:scale(1.06)}
+.vy-hint{font-size:13px;color:var(--muted);margin:12px 0 0;width:max-content;max-width:100%;visibility:hidden}
+.vy-live .vy-hint{visibility:visible}
+.vy-ht{display:none}
+@media (hover:none){.vy-hp{display:none}.vy-ht{display:inline}}
+.vy-off .vyh{min-height:0}.vy-off .vy,.vy-off .vy-hint{display:none}
+@container vyq (max-width:839px){
+ .vyh{display:flex;flex-direction:column;min-height:0;margin-bottom:22px}
+ .vyh .lede{max-width:34ch;margin-bottom:0}
+ .vy{position:relative;order:3;top:auto;bottom:auto;right:auto;height:clamp(240px,60cqi,420px);margin:-4px calc(-1*var(--vys,0px)) 2px}
+ .vy-hud{order:4;margin:6px 0 0}.vy-chips{order:5;margin-top:16px}.vy-hint{order:6;margin-top:10px}
+ .vy-pct{font-size:38px}.vy-mix{width:min(230px,52cqi)}.vy-cap{white-space:normal}
+ .vy-tag{font-size:11px;padding:2px 7px 2px 6px}
+}
+@media (max-width:960px){.vyq{--vys:16px}}
+@media (max-width:420px){.vy-chips{grid-template-columns:1fr 1fr;gap:7px 12px;width:auto}.vy-chip{font-size:12.5px}}
+@media print{.vy,.vy-hint{display:none!important}.vyh{min-height:0}}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -875,8 +923,20 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
 
   <main id="main"><div class="prog" aria-hidden="true"><i id="prog"></i></div><button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
     <section id="about">
+      <div class="vyq"><div class="vyh">
+      <div class="vy" id="vy" role="img" aria-label="Illustrative animation: a valley's power shifts from a coastal coal plant to hydro, geothermal, wind, solar and battery storage, and every village joins the grid."><canvas id="vyc"></canvas><div class="vy-smog" id="vysmog"></div><div class="vy-scrim"></div><div class="vy-tags" id="vytags" aria-hidden="true"></div>
+      </div>
       <h2 class="kicker">About</h2>
       <p class="lede">Infrastructure economist appraising <em class="hl">energy, transport, and climate investments</em> for the Philippine Government since 2016</p>
+      <div class="vy-hud" id="vyhud" aria-hidden="true"><div class="vy-pct" id="vypct">17%</div><div class="vy-hb"><div class="vy-k">Clean share of the mix · illustrative</div><div class="vy-mix" id="vymix"><i style="background:#5b4b40"></i><i style="background:#e4572e"></i><i style="background:#2f8fd8"></i><i style="background:#17a58f"></i><i style="background:#f0a500"></i></div><div class="vy-cap" id="vycap"></div></div></div>
+      <ul class="vy-chips" aria-label="Sustainable Development Goals in this work">
+        <li class="vy-chip" data-on=".08" style="--c:#FCC30B;--t:#1d1b19"><b>7</b>Affordable &amp; clean energy</li>
+        <li class="vy-chip" data-on=".42" style="--c:#FD6925;--t:#1d1b19"><b>9</b>Industry &amp; infrastructure</li>
+        <li class="vy-chip" data-on=".66" style="--c:#3F7E44"><b>13</b>Climate action</li>
+        <li class="vy-chip" data-on=".8" style="--c:#FD9D24;--t:#1d1b19"><b>11</b>Sustainable cities</li>
+      </ul>
+      <p class="vy-hint" aria-hidden="true"><span class="vy-hp">Move across the valley to shift the mix, coal to clean</span><span class="vy-ht">Drag across the valley to shift the mix</span></p>
+      </div></div>
       <div class="figures">
         <a href="#portfolio" data-tab="tab-projects"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>34</b><span>projects appraised, USD&nbsp;14.05&nbsp;billion</span><i class="fgo" aria-hidden="true">→</i></a>
         <a href="#portfolio" data-tab="tab-ta"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg><b>15</b><span>programs reviewed, USD&nbsp;1.77&nbsp;billion</span><i class="fgo" aria-hidden="true">→</i></a>
@@ -1523,5 +1583,9 @@ document.querySelectorAll('#index,.ptabs,#fLeg,.gpills').forEach(el=>{
  document.addEventListener('click',e=>{if(e.target.closest('[role=tab]'))setTimeout(upd,60)});
 });})();</script>
 
+<script>(()=>{/* hero valley: load three.js only after the page itself has loaded */
+const go=()=>{const c=navigator.connection;if(c&&c.saveData){document.documentElement.classList.add('vy-off');return}
+ const s=document.createElement('script');s.type='module';s.src='assets/js/valley.js';s.onerror=()=>document.documentElement.classList.add('vy-off');document.body.appendChild(s)};
+if(document.readyState==='complete')setTimeout(go,80);else addEventListener('load',()=>setTimeout(go,80))})()</script>
 </body>
 </html>
