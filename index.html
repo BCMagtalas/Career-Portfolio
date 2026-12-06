@@ -718,21 +718,25 @@ main>section{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
 .org{padding:13px 0 14px}.ometa{margin:2px 0 6px}.odesc{margin:0 0 8px}.roles li{padding:4px 0 4px 22px}.roles li::before{top:11px}.osee{margin-top:6px}
 /* Experience: dates in a left column, duties split by kind of work, roles linked to the timeline */
 #career .c1{--c:color-mix(in srgb,var(--accent) 22%,var(--rule))}
-#career .org{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:24px;padding:16px 0}
+:root[data-theme="dark"] #career .c1{--c:oklch(.37 .06 20)}:root[data-theme="dark"] #career .c2{--c:oklch(.47 .095 18)}:root[data-theme="dark"] #career .c3{--c:oklch(.57 .12 17)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #career .c1{--c:oklch(.37 .06 20)}:root:not([data-theme="light"]) #career .c2{--c:oklch(.47 .095 18)}:root:not([data-theme="light"]) #career .c3{--c:oklch(.57 .12 17)}}
+#career .org{display:grid;grid-template-columns:var(--gw) minmax(0,1fr);column-gap:24px;padding:10px 0 7px}
+#career{--gw:9.5rem}
+@media (min-width:961px) and (max-width:1279px){#career{--gw:6.6rem}#career .mn{display:none}#career .odate,#career .rdate{white-space:nowrap}}
 #career .org>*{grid-column:2}
 #career .orgh{display:contents}
 #career .orgh .odate{grid-column:1;grid-row:1;padding-top:3px;white-space:normal;line-height:1.35}
 #career .orgh h3{grid-column:2;grid-row:1}
-#career .ometa{margin:2px 0 6px}
-#career .roles{margin:4px 0 10px}
-#career .roles li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:24px;align-items:baseline;padding:5px 0;margin-left:calc(-9.5rem - 24px);border-radius:3px;transition:background-color .18s ease}
+#career .ometa{margin:1px 0 4px}
+#career .roles{margin:2px 0 6px}
+#career .roles li{display:grid;grid-template-columns:var(--gw) minmax(0,1fr);column-gap:24px;align-items:baseline;padding:2px 0;margin-left:calc(-1*var(--gw) - 24px);border-radius:3px;transition:background-color .18s ease}
 #career .roles li::before{display:none}
 #career .roles li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #career .rdate{grid-column:1;white-space:normal;line-height:1.35}
 #career .roles b{grid-column:2;position:relative;padding-left:22px;transition:opacity .18s ease}
 #career .roles b::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:2px;background:var(--c)}
-#career .duties{list-style:none;margin:2px 0 4px;padding:0;max-width:72ch}
-#career .duties li{margin:0 0 7px;font-size:15.5px;line-height:1.55}
+#career .duties{list-style:none;margin:0;padding:0;max-width:88ch}
+#career .duties li{margin:0 0 3px;font-size:15.5px;line-height:1.55}
 #career .duties .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:8px}
 #career .lk{white-space:nowrap}
 #career .duties a{font-size:14px;font-weight:600;text-decoration:none;color:var(--accent)}
@@ -983,12 +987,12 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
         <div class="cticks" id="cticks" aria-hidden="true"></div>
       </figure>
       <div class="org">
-        <div class="orgh"><h3>Department of Economy, Planning, and Development (DEPDev)</h3><span class="odate">Sep 2016 – present</span></div>
+        <div class="orgh"><h3>Department of Economy, Planning, and Development (DEPDev)</h3><span class="odate"><span class="mn">Sep </span>2016 – present</span></div>
         <p class="ometa">Formerly the National Economic and Development Authority (NEDA) · Infrastructure Staff, Pasig City</p>
         <ul class="roles">
-          <li class="c4" data-r="3" tabindex="0"><span class="rdate">Jan 2025 – present</span><b>Supervising Economic Development Specialist</b></li>
-          <li class="c3" data-r="2" tabindex="0"><span class="rdate">Jan 2020 – Dec 2024</span><b>Senior Economic Development Specialist</b></li>
-          <li class="c2" data-r="1" tabindex="0"><span class="rdate">Sep 2016 – Dec 2019</span><b>Economic Development Specialist</b></li>
+          <li class="c4" data-r="3" tabindex="0"><span class="rdate"><span class="mn">Jan </span>2025 – present</span><b>Supervising Economic Development Specialist</b></li>
+          <li class="c3" data-r="2" tabindex="0"><span class="rdate"><span class="mn">Jan </span>2020 – <span class="mn">Dec </span>2024</span><b>Senior Economic Development Specialist</b></li>
+          <li class="c2" data-r="1" tabindex="0"><span class="rdate"><span class="mn">Sep </span>2016 – <span class="mn">Dec </span>2019</span><b>Economic Development Specialist</b></li>
         </ul>
         <ul class="duties">
           <li><span class="lab">Appraisal</span>Appraises and evaluates energy, transport, and other infrastructure projects under the Investment Coordination Committee (ICC) review framework, at ICC or department level, including official development assistance (ODA) loans and public-private partnerships (PPPs), and reviews technical assistance proposals. <span class="lk"><a href="#portfolio">Appraisal portfolio <span>· 61</span></a> <a href="#analytics">Analytics <span>· 3</span></a></span></li>
@@ -997,7 +1001,7 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
         </ul>
       </div>
       <div class="org">
-        <div class="orgh"><h3>Department of Energy (DOE)</h3><span class="odate">Dec 2015 – Aug 2016</span></div>
+        <div class="orgh"><h3>Department of Energy (DOE)</h3><span class="odate"><span class="mn">Dec </span>2015 – <span class="mn">Aug </span>2016</span></div>
         <p class="ometa">Taguig City</p>
         <ul class="roles">
           <li class="c1" data-r="0" tabindex="0"><span class="rdate"></span><b>Science Research Specialist</b></li>
