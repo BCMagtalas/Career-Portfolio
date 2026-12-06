@@ -763,6 +763,28 @@ main>section{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
  #career .duties .lab:empty{display:none}
 }
 @media print{#career .ctip{display:none}}
+/* Education: reading-size text, dates once in a left column like Experience, coursework one per line */
+#education .deg{grid-template-columns:9.5rem minmax(0,1fr)!important;column-gap:24px!important}
+#education .yrcol{align-items:flex-start;gap:10px}
+#education .yrs{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+#education .deg h3{margin:0 0 3px}
+#education .deg .inst{font-size:15.5px}
+#education .deg .when{font-size:15px;margin:1px 0 2px!important}
+#education .when .doc{margin:0!important;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+#education .when .doc:hover{text-decoration:underline}
+#education .schol,#education .thesis{font-size:15.5px}
+#education .schol>span,#education .thesis .lbl,#education .cw .lbl{font-size:12px;font-weight:700}
+#education .thesis p{color:var(--ink);font-size:15.5px;line-height:1.55;margin:2px 0 0;max-width:68ch}
+#education .cwl{list-style:disc outside;margin:0;padding:0 0 0 1.1em;font-size:15.5px;line-height:1.45}
+#education .cwl li::marker{color:var(--muted);font-size:.85em}
+@media (min-width:641px){#education .deg .schol,#education .deg .thesis,#education .deg .cw{grid-template-columns:6.5rem minmax(0,1fr);column-gap:14px}#education .deg{padding:16px 24px!important}}
+@media (max-width:640px){
+ #education .deg{grid-template-columns:1fr!important}
+ #education .yrcol{flex-direction:row;align-items:center;gap:12px}
+ #education .cwl li+li{margin-top:3px}
+ #education .schol>span,#education .thesis .lbl,#education .cw .lbl{margin-bottom:2px}
+}
+@media print{#education .deg{grid-template-columns:7.5rem minmax(0,1fr)!important}#education .doclink{display:none}}
 @media screen{.ecar .adv p.cl{-webkit-line-clamp:4}.ecar .adv .ecmore{margin-top:auto;padding-top:8px}.ecar .adv p.cl+.ecmore,.ecar .adv p+.ecmore{margin-top:6px}.ecar .adv>li>div>:last-child{margin-bottom:0}}
 @media screen and (min-width:961px){.edu{gap:14px}.deg{padding:18px 24px}}
 .cwl{margin:0;font-size:14px;line-height:1.55;color:var(--ink);max-width:none}
@@ -1218,22 +1240,22 @@ footer{max-width:1180px;margin:0 auto;padding-block:24px 48px;border-top:1px sol
       <h2>Education</h2>
       <div class="edu">
         <article class="deg">
-          <div class="yrcol"><img class="ulogo" src="assets/img/waseda.png" alt="Waseda University logo" width="56" height="56"><div class="yr">2024</div></div>
+          <div class="yrcol"><img class="ulogo" src="assets/img/waseda.png" alt="Waseda University logo" width="56" height="56"><div class="yrs">Sep 2022 – Sep 2024</div></div>
           <div class="dbody">
-            <div class="dh"><h3>Master of Arts in International Relations</h3><button class="linkbtn doc" data-lb="waseda_tor">View transcript</button></div>
+            <h3>Master of Arts in International Relations</h3>
             <p class="inst">Waseda University, Graduate School of Asia-Pacific Studies · Tokyo, Japan</p>
-            <p class="when"><span class="nw">September 2022 to September 2024</span><span class="sep"> · </span><span class="nw">Specialization in Economic Development and Policy in Asia</span></p>
+            <p class="when">Specialization in Economic Development and Policy in Asia<span class="doclink"> · <button class="linkbtn doc" data-lb="waseda_tor">View transcript</button></span></p>
             <div class="schol"><span>Scholarship</span><div class="sv">Fully funded JICA Sustainable Development Goals (SDGs) Global Leader Program</div></div>
             <div class="thesis"><span class="lbl">Thesis</span><a href="https://bcmagtalas.github.io/energy-transition-thesis/" target="_blank" rel="noopener noreferrer">Charting the Path to Net Zero ↗</a><p>Built confirmatory factor analysis and structural equation models in R across 27 variables and 120 countries to measure how political, economic, and environmental factors shape the global energy transition.</p></div>
-            <div class="cw"><span class="lbl">Coursework</span><p class="cwl">Analysis of Quantitative Data I and II · Multivariate Statistics · Data Science for Management · Environmental Economics and Environmental Policy · Sustainable Development and International Development Cooperation</p></div>
+            <div class="cw"><span class="lbl">Coursework</span><ul class="cwl"><li>Analysis of Quantitative Data I and II</li><li>Multivariate Statistics</li><li>Data Science for Management</li><li>Environmental Economics and Environmental Policy</li><li>Sustainable Development and International Development Cooperation</li></ul></div>
           </div>
         </article>
         <article class="deg">
-          <div class="yrcol"><img class="ulogo" src="assets/img/uplb.png" alt="University of the Philippines Los Baños seal" width="56" height="56"><div class="yr">2014</div></div>
+          <div class="yrcol"><img class="ulogo" src="assets/img/uplb.png" alt="University of the Philippines Los Baños seal" width="56" height="56"><div class="yrs">May 2008 – Aug 2014</div></div>
           <div class="dbody">
-            <div class="dh"><h3>Bachelor of Science in Electrical Engineering</h3><button class="linkbtn doc" data-lb="diploma">View diploma</button></div>
+            <h3>Bachelor of Science in Electrical Engineering</h3>
             <p class="inst">University of the Philippines Los Baños, College of Engineering and Agro-Industrial Technology · Laguna, Philippines</p>
-            <p class="when"><span class="nw">May 2008 to August 2014</span><span class="sep"> · </span><span class="nw">Major in Power Engineering</span></p>
+            <p class="when">Major in Power Engineering<span class="doclink"> · <button class="linkbtn doc" data-lb="diploma">View diploma</button></span></p>
           </div>
         </article>
       </div>
